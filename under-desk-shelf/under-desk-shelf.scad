@@ -142,10 +142,9 @@ module underDeskShelf() {
             rotate([0, 0, 90])
                 positiveVerticalFillet(filletRadius, internalHeight);
         
-        // Right back corner - TODO
-        // translate([externalWidth - wallThickness, externalDepth - 2 * wallThickness, wallThickness])
-        //     rotate([0, 0, 90])
-        //         positiveVerticalFillet(filletRadius, internalHeight);
+        // Right back corner
+        translate([externalWidth - wallThickness - filletRadius, internalDepth - filletRadius, wallThickness])
+            positiveVerticalFillet(filletRadius, internalHeight);
     }
 }
 
