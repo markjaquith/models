@@ -18,6 +18,9 @@ externalHeight = internalHeight + wallThickness;
 // Chamfer size
 chamferSize = wallThickness / 2;
 
+// Fillet radius (full-round fillet on front edges of side walls)
+filletRadius = wallThickness / 2;
+
 // Module to create a chamfer along the front bottom edge
 // This creates a triangular wedge to remove material at a 45-degree angle
 // length = how long the chamfer runs (along X axis)
@@ -30,6 +33,23 @@ module edgeChamfer(length, size) {
     rotate([90, 0, 90])
         linear_extrude(height = length + 2 * epsilon)
             polygon([[0, 0], [0, size + epsilon], [size + epsilon, 0]]);
+}
+
+// Module to create a vertical fillet (quarter-cylinder)
+// radius = fillet radius
+// height = vertical height of the fillet
+// Epsilon is applied internally to prevent z-fighting
+// The fillet extends slightly beyond its nominal dimensions for clean boolean operations
+module verticalFillet(radius, height) {
+    // Shift the entire shape by -epsilon to extend beyond origin
+    translate([-epsilon, -epsilon, -epsilon]) {
+        // Create a quarter-cylinder by removing a cylinder from a cube
+        difference() {
+            cube([radius + 2 * epsilon, radius + 2 * epsilon, height + 2 * epsilon]);
+            translate([radius + epsilon, radius + epsilon, -epsilon])
+                cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
+        }
+    }
 }
 
 // Chamfer module - creates a 45-degree chamfer along bottom edges
@@ -54,6 +74,18 @@ module bottomChamfer() {
             edgeChamfer(externalDepth, chamferSize);
 }
 
+// Fillet module - creates fillets on front edges of side walls
+module frontFillets() {
+    // Left wall front edge fillet
+    translate([0, 0, wallThickness])
+        verticalFillet(filletRadius, internalHeight);
+    
+    // Right wall front edge fillet
+    translate([externalWidth - filletRadius + wallThickness / 2, 0, wallThickness])
+        rotate([0, 0, 90])
+            verticalFillet(filletRadius, internalHeight);
+}
+
 // Main shelf assembly
 module underDeskShelf() {
     difference() {
@@ -66,6 +98,9 @@ module underDeskShelf() {
         
         // Apply chamfer to bottom surface
         bottomChamfer();
+        
+        // Apply fillets to front edges of side walls
+        frontFillets();
     }
 }
 
