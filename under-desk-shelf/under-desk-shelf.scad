@@ -142,5 +142,8 @@ module underDeskShelf() {
     }
 }
 
-// Render the shelf
+// Render the shelf - both halves mirrored
 underDeskShelf();
+translate([2 * externalWidth, 0, 0])
+    mirror([1, 0, 0])
+        underDeskShelf();
