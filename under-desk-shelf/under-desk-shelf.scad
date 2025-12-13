@@ -28,14 +28,17 @@ insideCornerFilletRadius = wallThickness / 4;
 // This creates a triangular wedge to remove material at a 45-degree angle
 // length = how long the chamfer runs (along X axis)
 // size = how deep the chamfer cuts
-// Epsilon is applied internally to prevent z-fighting
+// Epsilon is applied internally to prevent z-fighting and extends beyond origin
 module edgeChamfer(length, size) {
-    // Triangle in YZ plane: starts at origin, extends in +Y and +Z
-    // Then extrude along X axis
-    // Add epsilon in the extrusion direction (X) and triangle dimensions (Y, Z)
-    rotate([90, 0, 90])
-        linear_extrude(height = length + 2 * epsilon)
-            polygon([[0, 0], [0, size + epsilon], [size + epsilon, 0]]);
+    // Shift to extend beyond origin
+    translate([-epsilon, -epsilon, -epsilon]) {
+        // Triangle in YZ plane: starts at origin, extends in +Y and +Z
+        // Then extrude along X axis
+        // Add epsilon in the extrusion direction (X) and triangle dimensions (Y, Z)
+        rotate([90, 0, 90])
+            linear_extrude(height = length + 2 * epsilon)
+                polygon([[0, 0], [0, size + epsilon], [size + epsilon, 0]]);
+    }
 }
 
 // Module to create a vertical fillet (quarter-cylinder)
@@ -74,21 +77,21 @@ module positiveVerticalFillet(radius, height) {
 // Chamfer module - creates a 45-degree chamfer along bottom edges
 module bottomChamfer() {
     // Front edge chamfer - cuts the bottom surface at the front edge
-    translate([-epsilon, -epsilon, -epsilon])
+    translate([0, 0, 0])
         edgeChamfer(externalWidth, chamferSize);
 
     // Back edge chamfer - cuts the bottom surface at the back edge
-    translate([externalWidth + epsilon, externalDepth + wallThickness - 2 * chamferSize + epsilon, -epsilon])
+    translate([externalWidth, externalDepth + wallThickness - 2 * chamferSize, 0])
         rotate([0, 0, 180])
             edgeChamfer(externalWidth, chamferSize);
 
     // Left edge chamfer - cuts the bottom surface at the left edge
-    translate([-epsilon, externalDepth + epsilon, -epsilon])
+    translate([0, externalDepth, 0])
         rotate([0, 0, -90])
             edgeChamfer(externalDepth, chamferSize);
 
     // Right edge chamfer - cuts the bottom surface at the right edge
-    translate([externalWidth + epsilon, -epsilon, -epsilon])
+    translate([externalWidth, 0, 0])
         rotate([0, 0, 90])
             edgeChamfer(externalDepth, chamferSize);
 }
