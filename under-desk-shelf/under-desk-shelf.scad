@@ -21,6 +21,9 @@ chamferSize = wallThickness / 2;
 // Fillet radius (full-round fillet on front edges of side walls)
 filletRadius = wallThickness / 2;
 
+// Inside back corner fillet radius (smaller for tighter corners)
+insideCornerFilletRadius = wallThickness / 4;
+
 // Module to create a chamfer along the front bottom edge
 // This creates a triangular wedge to remove material at a 45-degree angle
 // length = how long the chamfer runs (along X axis)
@@ -149,13 +152,13 @@ module underDeskShelf() {
         
         // Add positive fillets to inside back corners
         // Left back corner
-        translate([wallThickness + filletRadius, internalDepth - filletRadius, wallThickness])
+        translate([wallThickness + insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
             rotate([0, 0, 90])
-                positiveVerticalFillet(filletRadius, internalHeight);
+                positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
         
         // Right back corner
-        translate([externalWidth - wallThickness - filletRadius, internalDepth - filletRadius, wallThickness])
-            positiveVerticalFillet(filletRadius, internalHeight);
+        translate([externalWidth - wallThickness - insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
+            positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
     }
 }
 
