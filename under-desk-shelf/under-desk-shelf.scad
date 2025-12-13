@@ -89,11 +89,6 @@ module bottomChamfer() {
     translate([0, externalDepth, 0])
         rotate([0, 0, -90])
             edgeChamfer(externalDepth, chamferSize);
-
-    // Right edge chamfer - cuts the bottom surface at the right edge
-    translate([externalWidth, 0, 0])
-        rotate([0, 0, 90])
-            edgeChamfer(externalDepth, chamferSize);
 }
 
 // Fillet module - creates fillets on front edges of side walls
@@ -101,11 +96,6 @@ module frontFillets() {
     // Left wall front edge fillet - extends from bottom through to top
     translate([0, 0, 0])
         verticalFillet(filletRadius, externalHeight);
-
-    // Right wall front edge fillet - extends from bottom through to top
-    translate([externalWidth - filletRadius + wallThickness / 2, 0, 0])
-        rotate([0, 0, 90])
-            verticalFillet(filletRadius, externalHeight);
 }
 
 // Inside edge fillets - creates fillets on inside edges of side walls
@@ -114,10 +104,6 @@ module insideFillets() {
     translate([wallThickness, 0, wallThickness])
         rotate([0, 0, 90])
             verticalFillet(filletRadius, internalHeight);
-
-    // Right wall inside edge fillet - from top of floor to top of shelf
-    translate([externalWidth - wallThickness - filletRadius + wallThickness / 2, 0, wallThickness])
-        verticalFillet(filletRadius, internalHeight);
 }
 
 // Main shelf assembly
@@ -146,11 +132,6 @@ module underDeskShelf() {
             translate([0, externalDepth, 0])
                 rotate([0, 0, 270])
                     verticalFillet(filletRadius, externalHeight);
-
-            // Right outside back corner
-            translate([externalWidth, externalDepth, 0])
-                rotate([0, 0, 180])
-                    verticalFillet(filletRadius, externalHeight);
         }
 
         // Add positive fillets to inside back corners
@@ -158,10 +139,6 @@ module underDeskShelf() {
         translate([wallThickness + insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
             rotate([0, 0, 90])
                 positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
-
-        // Right back corner
-        translate([externalWidth - wallThickness - insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
-            positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
     }
 }
 
