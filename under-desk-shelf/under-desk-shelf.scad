@@ -134,6 +134,17 @@ module underDeskShelf() {
             
             // Apply chamfer to bottom surface (after fillets)
             bottomChamfer();
+            
+            // Apply fillets to outside back corners
+            // Left outside back corner
+            translate([0, externalDepth, 0])
+                rotate([0, 0, 270])
+                    verticalFillet(filletRadius, externalHeight);
+            
+            // Right outside back corner
+            translate([externalWidth, externalDepth, 0])
+                rotate([0, 0, 180])
+                    verticalFillet(filletRadius, externalHeight);
         }
         
         // Add positive fillets to inside back corners
