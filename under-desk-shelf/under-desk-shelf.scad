@@ -11,6 +11,9 @@ wallThickness = 3;        // Thickness of all walls and floor
 screwsPerSide = 2;        // Number of screws per side of bracket
 bracketThickness = 5;     // Thickness of mounting bracket
 screwDiameter = 5;        // Diameter of mounting screws
+bracketLength = 20;       // Length of mounting bracket
+bracketWidth = 20;        // Width of mounting bracket
+bracketHeight = 20;       // Height of mounting bracket
 
 // Small value to prevent z-fighting rendering artifacts
 epsilon = 0.01;
