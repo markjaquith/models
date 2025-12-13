@@ -11,7 +11,7 @@ wallThickness = 3;        // Thickness of all walls and floor
 epsilon = 0.01;
 
 // Calculate external dimensions
-externalWidth = internalWidth + 2 * wallThickness;
+externalWidth = (internalWidth / 2) + wallThickness;
 externalDepth = internalDepth + wallThickness;  // No front wall
 externalHeight = internalHeight + wallThickness;
 
@@ -116,7 +116,7 @@ module underDeskShelf() {
 
             // Hollow out the internal space (open top and open front)
             translate([wallThickness, -epsilon, wallThickness])
-                cube([internalWidth, internalDepth, internalHeight + wallThickness + epsilon]);
+                cube([internalWidth / 2 + epsilon, internalDepth + epsilon, internalHeight + epsilon]);
 
             // Apply fillets to front edges of side walls (before chamfers)
             frontFillets();
