@@ -15,6 +15,28 @@ externalWidth = internalWidth + 2 * wallThickness;
 externalDepth = internalDepth + wallThickness;  // No front wall
 externalHeight = internalHeight + wallThickness;
 
+// Chamfer size
+chamferSize = wallThickness / 2;
+
+// Module to create a chamfer along the front bottom edge
+// This creates a triangular wedge to remove material at a 45-degree angle
+// length = how long the chamfer runs (along X axis)
+// size = how deep the chamfer cuts
+module edgeChamfer(length, size) {
+    // Triangle in YZ plane: starts at origin, extends in +Y and +Z
+    // Then extrude along X axis
+    rotate([90, 0, 90])
+        linear_extrude(height = length)
+            polygon([[0, 0], [0, size], [size, 0]]);
+}
+
+// Chamfer module - creates a 45-degree chamfer along bottom edges
+module bottomChamfer() {
+    // Front edge chamfer - cuts the bottom surface at the front edge
+    translate([-epsilon, -epsilon, -epsilon])
+        edgeChamfer(externalWidth + 2 * epsilon, chamferSize + epsilon);
+}
+
 // Main shelf assembly
 module underDeskShelf() {
     difference() {
@@ -24,6 +46,9 @@ module underDeskShelf() {
         // Hollow out the internal space (open top and open front)
         translate([wallThickness, -epsilon, wallThickness])
             cube([internalWidth, internalDepth, internalHeight + wallThickness + epsilon]);
+        
+        // Apply chamfer to bottom surface
+        bottomChamfer();
     }
 }
 
