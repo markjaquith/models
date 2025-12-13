@@ -7,6 +7,11 @@ internalDepth = 150;      // Internal depth (front to back)
 internalHeight = 70;     // Internal height (bottom to top)
 wallThickness = 3;        // Thickness of all walls and floor
 
+// Mounting bracket parameters
+screwsPerSide = 2;        // Number of screws per side of bracket
+bracketThickness = 5;     // Thickness of mounting bracket
+screwDiameter = 5;        // Diameter of mounting screws
+
 // Small value to prevent z-fighting rendering artifacts
 epsilon = 0.01;
 
@@ -104,6 +109,11 @@ module insideFillets() {
     translate([wallThickness, 0, wallThickness])
         rotate([0, 0, 90])
             verticalFillet(filletRadius, internalHeight);
+}
+
+// Mounting bracket module
+module mountingBracket() {
+    // TODO: Implement mounting bracket
 }
 
 // Main shelf assembly
