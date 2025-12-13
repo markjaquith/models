@@ -42,6 +42,11 @@ module bottomChamfer() {
     translate([externalWidth + epsilon, externalDepth + wallThickness - 2 * chamferSize + epsilon, -epsilon])
         rotate([0, 0, 180])
             edgeChamfer(externalWidth, chamferSize);
+    
+    // Left edge chamfer - cuts the bottom surface at the left edge
+    translate([-epsilon, externalDepth + epsilon, -epsilon])
+        rotate([0, 0, -90])
+            edgeChamfer(externalDepth, chamferSize);
 }
 
 // Main shelf assembly
