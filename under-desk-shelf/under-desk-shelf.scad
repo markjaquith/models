@@ -52,6 +52,22 @@ module verticalFillet(radius, height) {
     }
 }
 
+// Module to create a positive vertical fillet (adds material instead of removing)
+// This is a concave fillet - a cube with a quarter-cylinder cut out
+// radius = fillet radius
+// height = vertical height of the fillet
+module positiveVerticalFillet(radius, height) {
+    // Extend slightly in Z to ensure clean boolean operations
+    translate([0, 0, -epsilon]) {
+        // Create a concave fillet by removing a quarter-cylinder from a cube
+        difference() {
+            cube([radius, radius, height + 2 * epsilon]);
+            translate([0, 0, -epsilon])
+                cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
+        }
+    }
+}
+
 // Chamfer module - creates a 45-degree chamfer along bottom edges
 module bottomChamfer() {
     // Front edge chamfer - cuts the bottom surface at the front edge
@@ -100,22 +116,36 @@ module insideFillets() {
 
 // Main shelf assembly
 module underDeskShelf() {
-    difference() {
-        // Outer shell
-        cube([externalWidth, externalDepth, externalHeight]);
+    // Union to add positive fillets
+    union() {
+        difference() {
+            // Outer shell
+            cube([externalWidth, externalDepth, externalHeight]);
 
-        // Hollow out the internal space (open top and open front)
-        translate([wallThickness, -epsilon, wallThickness])
-            cube([internalWidth, internalDepth, internalHeight + wallThickness + epsilon]);
+            // Hollow out the internal space (open top and open front)
+            translate([wallThickness, -epsilon, wallThickness])
+                cube([internalWidth, internalDepth, internalHeight + wallThickness + epsilon]);
+            
+            // Apply fillets to front edges of side walls (before chamfers)
+            frontFillets();
+            
+            // Apply fillets to inside edges of side walls
+            insideFillets();
+            
+            // Apply chamfer to bottom surface (after fillets)
+            bottomChamfer();
+        }
         
-        // Apply fillets to front edges of side walls (before chamfers)
-        frontFillets();
+        // Add positive fillets to inside back corners
+        // Left back corner
+        translate([wallThickness + filletRadius, internalDepth - filletRadius, wallThickness])
+            rotate([0, 0, 90])
+                positiveVerticalFillet(filletRadius, internalHeight);
         
-        // Apply fillets to inside edges of side walls
-        insideFillets();
-        
-        // Apply chamfer to bottom surface (after fillets)
-        bottomChamfer();
+        // Right back corner - TODO
+        // translate([externalWidth - wallThickness, externalDepth - 2 * wallThickness, wallThickness])
+        //     rotate([0, 0, 90])
+        //         positiveVerticalFillet(filletRadius, internalHeight);
     }
 }
 
