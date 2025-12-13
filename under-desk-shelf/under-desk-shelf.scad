@@ -76,14 +76,14 @@ module bottomChamfer() {
 
 // Fillet module - creates fillets on front edges of side walls
 module frontFillets() {
-    // Left wall front edge fillet
-    translate([0, 0, wallThickness])
-        verticalFillet(filletRadius, internalHeight);
+    // Left wall front edge fillet - extends from bottom through to top
+    translate([0, 0, 0])
+        verticalFillet(filletRadius, externalHeight);
     
-    // Right wall front edge fillet
-    translate([externalWidth - filletRadius + wallThickness / 2, 0, wallThickness])
+    // Right wall front edge fillet - extends from bottom through to top
+    translate([externalWidth - filletRadius + wallThickness / 2, 0, 0])
         rotate([0, 0, 90])
-            verticalFillet(filletRadius, internalHeight);
+            verticalFillet(filletRadius, externalHeight);
 }
 
 // Main shelf assembly
@@ -96,11 +96,11 @@ module underDeskShelf() {
         translate([wallThickness, -epsilon, wallThickness])
             cube([internalWidth, internalDepth, internalHeight + wallThickness + epsilon]);
         
-        // Apply chamfer to bottom surface
-        bottomChamfer();
-        
-        // Apply fillets to front edges of side walls
+        // Apply fillets to front edges of side walls (before chamfers)
         frontFillets();
+        
+        // Apply chamfer to bottom surface (after fillets)
+        bottomChamfer();
     }
 }
 
