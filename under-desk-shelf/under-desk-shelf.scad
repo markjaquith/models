@@ -8,11 +8,11 @@ internalHeight = 70;     // Internal height (bottom to top)
 wallThickness = 3;        // Thickness of all walls and floor
 
 // Mounting bracket parameters
-screwsPerSide = 2;        // Number of screws per side of bracket
+screwsPerSide = 3;        // Number of screws per side of bracket
 bracketThickness = 3;     // Thickness of mounting bracket
 screwDiameter = 4.2;      // Diameter of mounting screws
 bracketLength = 18;       // Length of mounting bracket
-bracketWidth = 20;        // Width of mounting bracket
+bracketWidth = 16;        // Width of mounting bracket
 bracketHeight = 20;       // Height of mounting bracket
 
 // Small value to prevent z-fighting rendering artifacts
@@ -177,13 +177,28 @@ module underDeskShelf() {
     }
 }
 
+// Module to place multiple mounting brackets evenly spaced
+module placeBrackets() {
+    for (i = [0 : screwsPerSide - 1]) {
+        // Calculate spacing: distribute evenly from front to back
+        spacing = (internalDepth - bracketWidth - wallThickness) / (screwsPerSide - 1);
+        yPosition = wallThickness + (i * spacing);
+        
+        translate([0, yPosition, internalHeight])
+            rotate([0, 0, 90])
+                mountingBracket();
+    }
+}
+
 // Render the shelf - both halves mirrored
-underDeskShelf();
+union() {
+    underDeskShelf();
+    placeBrackets();
+}
+
 translate([2 * externalWidth, 0, 0])
     mirror([1, 0, 0])
-        underDeskShelf();
-
-// Render mounting bracket for testing
-translate([0, wallThickness, internalHeight])
-    rotate([0, 0, 90])
-        mountingBracket();
+        union() {
+            underDeskShelf();
+            placeBrackets();
+        }
