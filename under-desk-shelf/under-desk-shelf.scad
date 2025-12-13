@@ -76,17 +76,17 @@ module bottomChamfer() {
     // Front edge chamfer - cuts the bottom surface at the front edge
     translate([-epsilon, -epsilon, -epsilon])
         edgeChamfer(externalWidth, chamferSize);
-    
+
     // Back edge chamfer - cuts the bottom surface at the back edge
     translate([externalWidth + epsilon, externalDepth + wallThickness - 2 * chamferSize + epsilon, -epsilon])
         rotate([0, 0, 180])
             edgeChamfer(externalWidth, chamferSize);
-    
+
     // Left edge chamfer - cuts the bottom surface at the left edge
     translate([-epsilon, externalDepth + epsilon, -epsilon])
         rotate([0, 0, -90])
             edgeChamfer(externalDepth, chamferSize);
-    
+
     // Right edge chamfer - cuts the bottom surface at the right edge
     translate([externalWidth + epsilon, -epsilon, -epsilon])
         rotate([0, 0, 90])
@@ -98,7 +98,7 @@ module frontFillets() {
     // Left wall front edge fillet - extends from bottom through to top
     translate([0, 0, 0])
         verticalFillet(filletRadius, externalHeight);
-    
+
     // Right wall front edge fillet - extends from bottom through to top
     translate([externalWidth - filletRadius + wallThickness / 2, 0, 0])
         rotate([0, 0, 90])
@@ -111,7 +111,7 @@ module insideFillets() {
     translate([wallThickness, 0, wallThickness])
         rotate([0, 0, 90])
             verticalFillet(filletRadius, internalHeight);
-    
+
     // Right wall inside edge fillet - from top of floor to top of shelf
     translate([externalWidth - wallThickness - filletRadius + wallThickness / 2, 0, wallThickness])
         verticalFillet(filletRadius, internalHeight);
@@ -128,34 +128,34 @@ module underDeskShelf() {
             // Hollow out the internal space (open top and open front)
             translate([wallThickness, -epsilon, wallThickness])
                 cube([internalWidth, internalDepth, internalHeight + wallThickness + epsilon]);
-            
+
             // Apply fillets to front edges of side walls (before chamfers)
             frontFillets();
-            
+
             // Apply fillets to inside edges of side walls
             insideFillets();
-            
+
             // Apply chamfer to bottom surface (after fillets)
             bottomChamfer();
-            
+
             // Apply fillets to outside back corners
             // Left outside back corner
             translate([0, externalDepth, 0])
                 rotate([0, 0, 270])
                     verticalFillet(filletRadius, externalHeight);
-            
+
             // Right outside back corner
             translate([externalWidth, externalDepth, 0])
                 rotate([0, 0, 180])
                     verticalFillet(filletRadius, externalHeight);
         }
-        
+
         // Add positive fillets to inside back corners
         // Left back corner
         translate([wallThickness + insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
             rotate([0, 0, 90])
                 positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
-        
+
         // Right back corner
         translate([externalWidth - wallThickness - insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
             positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
