@@ -9,9 +9,9 @@ wallThickness = 3;        // Thickness of all walls and floor
 
 // Mounting bracket parameters
 screwsPerSide = 2;        // Number of screws per side of bracket
-bracketThickness = 5;     // Thickness of mounting bracket
-screwDiameter = 5;        // Diameter of mounting screws
-bracketLength = 20;       // Length of mounting bracket
+bracketThickness = 3;     // Thickness of mounting bracket
+screwDiameter = 4.2;      // Diameter of mounting screws
+bracketLength = 18;       // Length of mounting bracket
 bracketWidth = 20;        // Width of mounting bracket
 bracketHeight = 20;       // Height of mounting bracket
 
@@ -116,7 +116,29 @@ module insideFillets() {
 
 // Mounting bracket module
 module mountingBracket() {
-    // TODO: Implement mounting bracket
+    difference() {
+        union() {
+            // Main horizontal bracket
+            cube([bracketWidth, bracketLength, bracketThickness]);
+            
+            // Triangular support wedge
+            rotate([90, 0, 90])
+                linear_extrude(height = bracketWidth)
+                    polygon([[0, 0], [bracketLength, 0], [0, -bracketHeight]]);
+        }
+        
+        // Screw hole in center of horizontal bracket
+        translate([bracketWidth / 2, bracketLength / 2, -epsilon])
+            cylinder(d = screwDiameter, h = bracketThickness + 2 * epsilon, $fn = 32);
+        
+        // Countersink for screw head (bottom side)
+        translate([bracketWidth / 2, bracketLength / 2, -epsilon])
+            cylinder(d1 = screwDiameter * 2, d2 = screwDiameter, h = bracketThickness / 2, $fn = 32);
+        
+        // Cylindrical cutout for screw to extend down to bracket height
+        translate([bracketWidth / 2, bracketLength / 2, -bracketHeight])
+            cylinder(d = screwDiameter * 2, h = bracketHeight, $fn = 32);
+    }
 }
 
 // Main shelf assembly
@@ -160,3 +182,8 @@ underDeskShelf();
 translate([2 * externalWidth, 0, 0])
     mirror([1, 0, 0])
         underDeskShelf();
+
+// Render mounting bracket for testing
+translate([0, wallThickness, internalHeight])
+    rotate([0, 0, 90])
+        mountingBracket();
