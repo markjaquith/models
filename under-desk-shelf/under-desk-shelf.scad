@@ -41,15 +41,15 @@ insideCornerFilletRadius = wallThickness / 4;
 // size = how deep the chamfer cuts
 // Epsilon is applied internally to prevent z-fighting and extends beyond origin
 module edgeChamfer(length, size) {
-    // Shift to extend beyond origin
-    translate([-epsilon, -epsilon, -epsilon]) {
-        // Triangle in YZ plane: starts at origin, extends in +Y and +Z
-        // Then extrude along X axis
-        // Add epsilon in the extrusion direction (X) and triangle dimensions (Y, Z)
-        rotate([90, 0, 90])
-            linear_extrude(height = length + 2 * epsilon)
-                polygon([[0, 0], [0, size + epsilon], [size + epsilon, 0]]);
-    }
+	// Shift to extend beyond origin
+	translate([-epsilon, -epsilon, -epsilon]) {
+		// Triangle in YZ plane: starts at origin, extends in +Y and +Z
+		// Then extrude along X axis
+		// Add epsilon in the extrusion direction (X) and triangle dimensions (Y, Z)
+		rotate([90, 0, 90])
+			linear_extrude(height = length + 2 * epsilon)
+				polygon([[0, 0], [0, size + epsilon], [size + epsilon, 0]]);
+	}
 }
 
 // Module to create a vertical fillet (quarter-cylinder)
@@ -58,15 +58,15 @@ module edgeChamfer(length, size) {
 // Epsilon is applied internally to prevent z-fighting
 // The fillet extends slightly beyond its nominal dimensions for clean boolean operations
 module verticalFillet(radius, height) {
-    // Shift the entire shape by -epsilon to extend beyond origin
-    translate([-epsilon, -epsilon, -epsilon]) {
-        // Create a quarter-cylinder by removing a cylinder from a cube
-        difference() {
-            cube([radius + 2 * epsilon, radius + 2 * epsilon, height + 2 * epsilon]);
-            translate([radius + epsilon, radius + epsilon, -epsilon])
-                cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
-        }
-    }
+	// Shift the entire shape by -epsilon to extend beyond origin
+	translate([-epsilon, -epsilon, -epsilon]) {
+		// Create a quarter-cylinder by removing a cylinder from a cube
+		difference() {
+			cube([radius + 2 * epsilon, radius + 2 * epsilon, height + 2 * epsilon]);
+			translate([radius + epsilon, radius + epsilon, -epsilon])
+				cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
+		}
+	}
 }
 
 // Module to create a positive vertical fillet (adds material instead of removing)
@@ -74,15 +74,15 @@ module verticalFillet(radius, height) {
 // radius = fillet radius
 // height = vertical height of the fillet
 module positiveVerticalFillet(radius, height) {
-    // Extend slightly in Z to ensure clean boolean operations
-    translate([0, 0, -epsilon]) {
-        // Create a concave fillet by removing a quarter-cylinder from a cube
-        difference() {
-            cube([radius, radius, height + 2 * epsilon]);
-            translate([0, 0, -epsilon])
-                cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
-        }
-    }
+	// Extend slightly in Z to ensure clean boolean operations
+	translate([0, 0, -epsilon]) {
+		// Create a concave fillet by removing a quarter-cylinder from a cube
+		difference() {
+			cube([radius, radius, height + 2 * epsilon]);
+			translate([0, 0, -epsilon])
+				cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
+		}
+	}
 }
 
 module cut() {
@@ -94,34 +94,34 @@ module cut() {
 
 // Chamfer module - creates a 45-degree chamfer along bottom edges
 module bottomChamfer() {
-    // Front edge chamfer - cuts the bottom surface at the front edge
-    translate([0, 0, 0])
-        edgeChamfer(externalWidth, chamferSize);
+	// Front edge chamfer - cuts the bottom surface at the front edge
+	translate([0, 0, 0])
+		edgeChamfer(externalWidth, chamferSize);
 
-    // Back edge chamfer - cuts the bottom surface at the back edge
-    translate([externalWidth, externalDepth + wallThickness - 2 * chamferSize, 0])
-        rotate([0, 0, 180])
-            edgeChamfer(externalWidth, chamferSize);
+	// Back edge chamfer - cuts the bottom surface at the back edge
+	translate([externalWidth, externalDepth + wallThickness - 2 * chamferSize, 0])
+		rotate([0, 0, 180])
+			edgeChamfer(externalWidth, chamferSize);
 
-    // Left edge chamfer - cuts the bottom surface at the left edge
-    translate([0, externalDepth, 0])
-        rotate([0, 0, -90])
-            edgeChamfer(externalDepth, chamferSize);
+	// Left edge chamfer - cuts the bottom surface at the left edge
+	translate([0, externalDepth, 0])
+		rotate([0, 0, -90])
+			edgeChamfer(externalDepth, chamferSize);
 }
 
 // Fillet module - creates fillets on front edges of side walls
 module frontFillets() {
-    // Left wall front edge fillet - extends from bottom through to top
-    translate([0, 0, 0])
-        verticalFillet(filletRadius, externalHeight);
+	// Left wall front edge fillet - extends from bottom through to top
+	translate([0, 0, 0])
+		verticalFillet(filletRadius, externalHeight);
 }
 
 // Inside edge fillets - creates fillets on inside edges of side walls
 module insideFillets() {
-    // Left wall inside edge fillet - from top of floor to top of shelf
-    translate([wallThickness, 0, wallThickness])
-        rotate([0, 0, 90])
-            verticalFillet(filletRadius, internalHeight);
+	// Left wall inside edge fillet - from top of floor to top of shelf
+	translate([wallThickness, 0, wallThickness])
+		rotate([0, 0, 90])
+			verticalFillet(filletRadius, internalHeight);
 }
 
 // Bracket fillet parameters
@@ -129,23 +129,23 @@ bracketFilletRadius = 2;  // Radius of fillet on hypotenuse of triangular wedge
 
 // Mounting bracket module
 module mountingBracket() {
-    difference() {
-        union() {
-            // Main horizontal bracket
-            cube([bracketWidth, bracketLength, bracketThickness]);
-            
-            // Triangular support wedge
-            rotate([90, 0, 90])
-                linear_extrude(height = bracketWidth)
-                    polygon([[0, 0], [bracketLength, 0], [0, -bracketHeight]]);
-        }
-        
-        // Fillet on hypotenuse of triangular wedge
-        // Calculate the angle of the hypotenuse
-        hypotenuseAngle = atan2(bracketLength, bracketHeight);
+	difference() {
+		union() {
+			// Main horizontal bracket
+			cube([bracketWidth, bracketLength, bracketThickness]);
+			
+			// Triangular support wedge
+			rotate([90, 0, 90])
+				linear_extrude(height = bracketWidth)
+					polygon([[0, 0], [bracketLength, 0], [0, -bracketHeight]]);
+		}
+		
+		// Fillet on hypotenuse of triangular wedge
+		// Calculate the angle of the hypotenuse
+		hypotenuseAngle = atan2(bracketLength, bracketHeight);
 		hypotenuseLength = sqrt(bracketLength * bracketLength + bracketHeight * bracketHeight);
-        
-        // Position and rotate the verticalFillet along the hypotenuse (left side)
+		
+		// Position and rotate the verticalFillet along the hypotenuse (left side)
 		cut()
 				translate([0, 0, -bracketHeight])
 						rotate([-hypotenuseAngle, 0, 0])
@@ -153,87 +153,91 @@ module mountingBracket() {
 				rotate([0, 0, -90])
 				translate([bracketFilletRadius, 0, 0])
 						verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
-        
-        // Fillet on hypotenuse (right side)
+		
+		// Fillet on hypotenuse (right side)
 		cut()
 				translate([0, 0, -bracketHeight])
 				rotate([-hypotenuseAngle, 0, 0])
 				translate([bracketWidth, 0, 0])
 				rotate([0, 0, 180])
 						verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
-        
-        // Screw hole in center of horizontal bracket
-        translate([bracketWidth / 2, bracketLength / 2, -epsilon])
-            cylinder(d = screwDiameter, h = bracketThickness + 2 * epsilon, $fn = 32);
-        
-        // Countersink for screw head (bottom side)
-        translate([bracketWidth / 2, bracketLength / 2, -epsilon])
-            cylinder(d1 = screwDiameter * 2, d2 = screwDiameter, h = bracketThickness / 2, $fn = 32);
-        
-        // Cylindrical cutout for screw to extend down to bracket height
-        translate([bracketWidth / 2, bracketLength / 2, -bracketHeight])
-            cylinder(d = screwDiameter * 2, h = bracketHeight, $fn = 32);
-    }
+		
+		// Screw hole in center of horizontal bracket
+		translate([bracketWidth / 2, bracketLength / 2, -epsilon])
+			cylinder(d = screwDiameter, h = bracketThickness + 2 * epsilon, $fn = 32);
+		
+		// Countersink for screw head (bottom side)
+		translate([bracketWidth / 2, bracketLength / 2, -epsilon])
+			cylinder(d1 = screwDiameter * 2, d2 = screwDiameter, h = bracketThickness / 2, $fn = 32);
+		
+		// Cylindrical cutout for screw to extend down to bracket height
+		translate([bracketWidth / 2, bracketLength / 2, -bracketHeight])
+			cylinder(d = screwDiameter * 2, h = bracketHeight, $fn = 32);
+	}
 }
 
 // Main shelf assembly
 module underDeskShelf() {
-    // Union to add positive fillets
-    union() {
-        difference() {
-            // Outer shell
-            cube([externalWidth, externalDepth, externalHeight]);
+	// Union to add positive fillets
+	union() {
+		difference() {
+			// Outer shell
+			cube([externalWidth, externalDepth, externalHeight]);
 
-            // Hollow out the internal space (open top and open front)
-            translate([wallThickness, -epsilon, wallThickness])
-                cube([internalWidth / 2 + epsilon, internalDepth + epsilon, internalHeight + epsilon]);
+			// Hollow out the internal space (open top and open front)
+			translate([wallThickness, -epsilon, wallThickness])
+				cube([internalWidth / 2 + epsilon, internalDepth + epsilon, internalHeight + epsilon]);
 
-            // Apply fillets to front edges of side walls (before chamfers)
-            frontFillets();
+			// Apply fillets to front edges of side walls (before chamfers)
+			frontFillets();
 
-            // Apply fillets to inside edges of side walls
-            insideFillets();
+			// Apply fillets to inside edges of side walls
+			insideFillets();
 
-            // Apply chamfer to bottom surface (after fillets)
-            bottomChamfer();
+			// Apply chamfer to bottom surface (after fillets)
+			bottomChamfer();
 
-            // Apply fillets to outside back corners
-            // Left outside back corner
-            translate([0, externalDepth, 0])
-                rotate([0, 0, 270])
-                    verticalFillet(filletRadius, externalHeight);
-        }
+			// Apply fillets to outside back corners
+			// Left outside back corner
+			translate([0, externalDepth, 0])
+				rotate([0, 0, 270])
+					verticalFillet(filletRadius, externalHeight);
+		}
 
-        // Add positive fillets to inside back corners
-        // Left back corner
-        translate([wallThickness + insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
-            rotate([0, 0, 90])
-                positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
-    }
+		// Add positive fillets to inside back corners
+		// Left back corner
+		translate([wallThickness + insideCornerFilletRadius, internalDepth - insideCornerFilletRadius, wallThickness])
+			rotate([0, 0, 90])
+				positiveVerticalFillet(insideCornerFilletRadius, internalHeight);
+	}
 }
 
 // Module to place multiple mounting brackets evenly spaced
 module placeBrackets() {
-    for (i = [0 : screwsPerSide - 1]) {
-        // Calculate spacing: distribute evenly from front to back
-        spacing = (internalDepth - bracketWidth - wallThickness) / (screwsPerSide - 1);
-        yPosition = wallThickness + (i * spacing);
-        
-        translate([0, yPosition, internalHeight])
-            rotate([0, 0, 90])
-                mountingBracket();
-    }
+	for (i = [0 : screwsPerSide - 1]) {
+		// Calculate spacing: distribute evenly from front to back
+		spacing = (internalDepth - bracketWidth - wallThickness) / (screwsPerSide - 1);
+		yPosition = wallThickness + (i * spacing);
+		
+		translate([0, yPosition, internalHeight])
+			rotate([0, 0, 90])
+				mountingBracket();
+	}
 }
 
 // Render the shelf - both halves mirrored
 union() {
-    underDeskShelf();
-    placeBrackets();
+	underDeskShelf();
+	placeBrackets();
 }
 
+
 translate([2 * externalWidth, 0, 0])
-    mirror([1, 0, 0])
-        union() {
-            underDeskShelf();
-            placeBrackets();
-        }
+	mirror([1, 0, 0])
+		union() {
+			underDeskShelf();
+			placeBrackets();
+		}
+
+// vim: set noexpandtab tabstop=4 shiftwidth=4:
+
