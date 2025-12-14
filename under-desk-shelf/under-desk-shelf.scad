@@ -1,4 +1,7 @@
 // Under-desk shelf
+
+debugCuts = true;
+
 // Parameters define the internal dimensions of the shelf
 
 // Main parameters
@@ -82,6 +85,13 @@ module positiveVerticalFillet(radius, height) {
     }
 }
 
+module cut() {
+		if ($preview)
+				#children();
+		else
+				children();
+}
+
 // Chamfer module - creates a 45-degree chamfer along bottom edges
 module bottomChamfer() {
     // Front edge chamfer - cuts the bottom surface at the front edge
@@ -114,6 +124,9 @@ module insideFillets() {
             verticalFillet(filletRadius, internalHeight);
 }
 
+// Bracket fillet parameters
+bracketFilletRadius = 2;  // Radius of fillet on hypotenuse of triangular wedge
+
 // Mounting bracket module
 module mountingBracket() {
     difference() {
@@ -126,6 +139,20 @@ module mountingBracket() {
                 linear_extrude(height = bracketWidth)
                     polygon([[0, 0], [bracketLength, 0], [0, -bracketHeight]]);
         }
+        
+        // Fillet on hypotenuse of triangular wedge
+        // Calculate the angle of the hypotenuse
+        hypotenuseAngle = atan2(bracketLength, bracketHeight);
+				hypotenuseLength = sqrt(bracketLength * bracketLength + bracketHeight * bracketHeight);
+        
+        // Position and rotate the verticalFillet along the hypotenuse
+				cut()
+						translate([0, 0, -bracketHeight])
+								rotate([-hypotenuseAngle, 0, 0])
+						translate([0, bracketFilletRadius, 0])
+						rotate([0, 0, -90])
+						translate([bracketFilletRadius, 0, 0])
+								verticalFillet(bracketFilletRadius, hypotenuseLength);
         
         // Screw hole in center of horizontal bracket
         translate([bracketWidth / 2, bracketLength / 2, -epsilon])
