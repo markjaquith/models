@@ -1,6 +1,6 @@
 // Under-desk shelf
 
-debugCuts = true;
+debugCuts = false;
 
 // Parameters define the internal dimensions of the shelf
 
@@ -86,7 +86,7 @@ module positiveVerticalFillet(radius, height) {
 }
 
 module cut() {
-		if ($preview)
+		if ($preview && debugCuts)
 				#children();
 		else
 				children();
@@ -161,6 +161,18 @@ module mountingBracket() {
 				translate([bracketWidth, 0, 0])
 				rotate([0, 0, 180])
 						verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
+		
+		// Vertical fillet
+		cut()
+			translate([0, bracketLength, -bracketThickness])
+				rotate([0, 0, 270])
+					verticalFillet(bracketFilletRadius, 2 * bracketThickness);
+		
+		// Vertical fillet 2
+		cut()
+			translate([bracketWidth, bracketLength, -bracketThickness])
+				rotate([0, 0, 180])
+					verticalFillet(bracketFilletRadius, 2 * bracketThickness);
 		
 		// Screw hole in center of horizontal bracket
 		translate([bracketWidth / 2, bracketLength / 2, -epsilon])
