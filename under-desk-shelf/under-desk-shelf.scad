@@ -143,16 +143,24 @@ module mountingBracket() {
         // Fillet on hypotenuse of triangular wedge
         // Calculate the angle of the hypotenuse
         hypotenuseAngle = atan2(bracketLength, bracketHeight);
-				hypotenuseLength = sqrt(bracketLength * bracketLength + bracketHeight * bracketHeight);
+		hypotenuseLength = sqrt(bracketLength * bracketLength + bracketHeight * bracketHeight);
         
-        // Position and rotate the verticalFillet along the hypotenuse
-				cut()
-						translate([0, 0, -bracketHeight])
-								rotate([-hypotenuseAngle, 0, 0])
-						translate([0, bracketFilletRadius, 0])
-						rotate([0, 0, -90])
-						translate([bracketFilletRadius, 0, 0])
-								verticalFillet(bracketFilletRadius, hypotenuseLength);
+        // Position and rotate the verticalFillet along the hypotenuse (left side)
+		cut()
+				translate([0, 0, -bracketHeight])
+						rotate([-hypotenuseAngle, 0, 0])
+				translate([0, bracketFilletRadius, 0])
+				rotate([0, 0, -90])
+				translate([bracketFilletRadius, 0, 0])
+						verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
+        
+        // Fillet on hypotenuse (right side)
+		cut()
+				translate([0, 0, -bracketHeight])
+				rotate([-hypotenuseAngle, 0, 0])
+				translate([bracketWidth, 0, 0])
+				rotate([0, 0, 180])
+						verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
         
         // Screw hole in center of horizontal bracket
         translate([bracketWidth / 2, bracketLength / 2, -epsilon])
