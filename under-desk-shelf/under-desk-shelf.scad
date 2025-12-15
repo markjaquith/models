@@ -24,45 +24,25 @@
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
 
-// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
-// BODY                                                         ┃
+/* [Shelf] */
 
-// Group: Body Dimensions
+internalWidth = 125;      // [50:1:300] Internal width (left to right)
+internalDepth = 200;      // [100:1:400] Internal depth (front to back)
+internalHeight = 45;      // [20:1:100] Internal height (bottom to top)
+wallThickness = 3;        // [1.5:0.5:6] Thickness of all walls and floor
 
-// [Internal Width (mm): 50:300:1]
-internalWidth = 125;      // Internal width (left to right)
+/* [Brackets] */
 
-// [Internal Depth (mm): 100:400:1]
-internalDepth = 200;      // Internal depth (front to back)
-
-// [Internal Height (mm): 20:100:1]
-internalHeight = 45;      // Internal height (bottom to top)
-
-// [Wall Thickness (mm): 1.5:6:0.5]
-wallThickness = 3;        // Thickness of all walls and floor
-
-// Group: Mounting Bracket
-
-// [Brackets Per Side: 1:5:1]
-bracketsPerSide = 3;      // Number of screws per side
-
-// [Bracket Thickness (mm): 2:6:0.5]
-bracketThickness = 3;     // Thickness of mounting bracket
-
-// [Screw Diameter (mm): 2:8:0.2]
-screwDiameter = 4.2;      // Diameter of mounting screws
-
-// [Bracket Length (mm): 10:40:2]
-bracketLength = 18;       // Length of mounting bracket
-
-// [Bracket Width (mm): 10:30:2]
-bracketWidth = 16;        // Width of mounting bracket
-
-// [Bracket Height (mm): 10:40:2]
-bracketHeight = 20;       // Height of mounting bracket
+bracketsPerSide = 3;      // [2:1:5] Number of screws per side
+bracketThickness = 3;     // [2:0.5:6] Thickness of mounting bracket
+screwDiameter = 4.2;      // [2:0.2:8] Diameter of mounting screws
+bracketLength = 18;       // [10:2:40] Length of mounting bracket
+bracketWidth = 16;        // [10:2:30] Width of mounting bracket
+bracketHeight = 20;       // [10:2:40] Height of mounting bracket
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
+/* [Hidden] */
 // Toggle debug mode for the cuts
 debugCuts = false;
 isPreview = false;
