@@ -290,6 +290,7 @@ module placeBrackets() {
 }
 
 // Center the entire model
+color("white")
 translate([-externalWidth, -externalDepth / 2, 0]) {
 	// Render the first half of the shelf
 	union() {
