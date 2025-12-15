@@ -26,17 +26,41 @@
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
 // BODY                                                         ┃
-internalWidth = 125;      // Internal width (left to right)     ┃
-internalDepth = 200;      // Internal depth (front to back)     ┃
-internalHeight = 45;      // Internal height (bottom to top)    ┃
-wallThickness = 3;        // Thickness of all walls and floor   ┃
-// MOUNTING BRACKET                                             ┃
-bracketsPerSide = 3;      // Number of screws per side          ┃
-bracketThickness = 3;     // Thickness of mounting bracket      ┃
-screwDiameter = 4.2;      // Diameter of mounting screws        ┃
-bracketLength = 18;       // Length of mounting bracket         ┃
-bracketWidth = 16;        // Width of mounting bracket          ┃
-bracketHeight = 20;       // Height of mounting bracket         ┃
+
+// Group: Body Dimensions
+
+// [Internal Width (mm): 50:300:1]
+internalWidth = 125;      // Internal width (left to right)
+
+// [Internal Depth (mm): 100:400:1]
+internalDepth = 200;      // Internal depth (front to back)
+
+// [Internal Height (mm): 20:100:1]
+internalHeight = 45;      // Internal height (bottom to top)
+
+// [Wall Thickness (mm): 1.5:6:0.5]
+wallThickness = 3;        // Thickness of all walls and floor
+
+// Group: Mounting Bracket
+
+// [Brackets Per Side: 1:5:1]
+bracketsPerSide = 3;      // Number of screws per side
+
+// [Bracket Thickness (mm): 2:6:0.5]
+bracketThickness = 3;     // Thickness of mounting bracket
+
+// [Screw Diameter (mm): 2:8:0.2]
+screwDiameter = 4.2;      // Diameter of mounting screws
+
+// [Bracket Length (mm): 10:40:2]
+bracketLength = 18;       // Length of mounting bracket
+
+// [Bracket Width (mm): 10:30:2]
+bracketWidth = 16;        // Width of mounting bracket
+
+// [Bracket Height (mm): 10:40:2]
+bracketHeight = 20;       // Height of mounting bracket
+
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
 
 // Toggle debug mode for the cuts
