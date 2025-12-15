@@ -1,29 +1,36 @@
-// Under-desk shelf
+//	┏━━━━━━━━━━━━━━━━━━━┓
+//	┃ Under-desk Shelf  ┃
+//	┗━━━━━━━━━━━━━━━━━━━┛
 
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+// BODY                                                         ┃
+internalWidth = 125;      // Internal width (left to right)     ┃
+internalDepth = 200;      // Internal depth (front to back)     ┃
+internalHeight = 45;      // Internal height (bottom to top)    ┃
+wallThickness = 3;        // Thickness of all walls and floor   ┃
+// MOUNTING BRACKET                                             ┃
+bracketsPerSide = 3;      // Number of screws per side          ┃
+bracketThickness = 3;     // Thickness of mounting bracket      ┃
+screwDiameter = 4.2;      // Diameter of mounting screws        ┃
+bracketLength = 18;       // Length of mounting bracket         ┃
+bracketWidth = 16;        // Width of mounting bracket          ┃
+bracketHeight = 20;       // Height of mounting bracket         ┃
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+// Toggle debug mode for the cuts
 debugCuts = false;
-
-// Parameters define the internal dimensions of the shelf
-
-// Main parameters
-internalWidth = 200;      // Internal width (left to right)
-internalDepth = 150;      // Internal depth (front to back)
-internalHeight = 70;     // Internal height (bottom to top)
-wallThickness = 3;        // Thickness of all walls and floor
-
-// Mounting bracket parameters
-screwsPerSide = 3;        // Number of screws per side of bracket
-bracketThickness = 3;     // Thickness of mounting bracket
-screwDiameter = 4.2;      // Diameter of mounting screws
-bracketLength = 18;       // Length of mounting bracket
-bracketWidth = 16;        // Width of mounting bracket
-bracketHeight = 20;       // Height of mounting bracket
 
 // Small value to prevent z-fighting rendering artifacts
 epsilon = 0.01;
 
+// Preview at 32
+$previewResolution = 32
+$printResolution = 128
+$fn = $preview ? $previewResolution : $printResolution;
+
 // Calculate external dimensions
 externalWidth = (internalWidth / 2) + wallThickness;
-externalDepth = internalDepth + wallThickness;  // No front wall
+externalDepth = internalDepth + wallThickness;
 externalHeight = internalHeight + wallThickness;
 
 // Chamfer size
@@ -32,10 +39,10 @@ chamferSize = wallThickness / 2;
 // Fillet radius (full-round fillet on front edges of side walls)
 filletRadius = wallThickness / 2;
 
-// Inside back corner fillet radius (smaller for tighter corners)
+// Inside back corner fillet radius
 insideCornerFilletRadius = wallThickness / 4;
 
-// Module to create a chamfer along the front bottom edge
+// Module to create a chamfer along an edge
 // This creates a triangular wedge to remove material at a 45-degree angle
 // length = how long the chamfer runs (along X axis)
 // size = how deep the chamfer cuts
@@ -64,7 +71,7 @@ module verticalFillet(radius, height) {
 		difference() {
 			cube([radius + 2 * epsilon, radius + 2 * epsilon, height + 2 * epsilon]);
 			translate([radius + epsilon, radius + epsilon, -epsilon])
-				cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
+				cylinder(r = radius, h = height + 4 * epsilon);
 		}
 	}
 }
@@ -80,16 +87,16 @@ module positiveVerticalFillet(radius, height) {
 		difference() {
 			cube([radius, radius, height + 2 * epsilon]);
 			translate([0, 0, -epsilon])
-				cylinder(r = radius, h = height + 4 * epsilon, $fn=32);
+				cylinder(r = radius, h = height + 4 * epsilon);
 		}
 	}
 }
 
 module cut() {
-		if ($preview && debugCuts)
-				#children();
-		else
-				children();
+	if ($preview && debugCuts)
+		#children();
+	else
+		children();
 }
 
 // Chamfer module - creates a 45-degree chamfer along bottom edges
@@ -131,13 +138,14 @@ bracketFilletRadius = 2;  // Radius of fillet on hypotenuse of triangular wedge
 module mountingBracket() {
 	difference() {
 		union() {
-			// Main horizontal bracket
+		// Main horizontal bracket
+		color("pink")
 			cube([bracketWidth, bracketLength, bracketThickness]);
-			
-			// Triangular support wedge
-			rotate([90, 0, 90])
-				linear_extrude(height = bracketWidth)
-					polygon([[0, 0], [bracketLength, 0], [0, -bracketHeight]]);
+		
+		// Triangular support wedge
+		rotate([90, 0, 90])
+			linear_extrude(height = bracketWidth)
+				polygon([[0, 0], [bracketLength, 0], [0, -bracketHeight]]);
 		}
 		
 		// Fillet on hypotenuse of triangular wedge
@@ -147,20 +155,20 @@ module mountingBracket() {
 		
 		// Position and rotate the verticalFillet along the hypotenuse (left side)
 		cut()
-				translate([0, 0, -bracketHeight])
-						rotate([-hypotenuseAngle, 0, 0])
+			translate([0, 0, -bracketHeight])
+				rotate([-hypotenuseAngle, 0, 0])
 				translate([0, bracketFilletRadius, 0])
-				rotate([0, 0, -90])
-				translate([bracketFilletRadius, 0, 0])
-						verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
+			rotate([0, 0, -90])
+			translate([bracketFilletRadius, 0, 0])
+				verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
 		
 		// Fillet on hypotenuse (right side)
 		cut()
-				translate([0, 0, -bracketHeight])
-				rotate([-hypotenuseAngle, 0, 0])
-				translate([bracketWidth, 0, 0])
-				rotate([0, 0, 180])
-						verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
+			translate([0, 0, -bracketHeight])
+			rotate([-hypotenuseAngle, 0, 0])
+			translate([bracketWidth, 0, 0])
+			rotate([0, 0, 180])
+					verticalFillet(bracketFilletRadius, hypotenuseLength + bracketThickness * cos(hypotenuseAngle));
 		
 		// Vertical fillet
 		cut()
@@ -176,21 +184,20 @@ module mountingBracket() {
 		
 		// Screw hole in center of horizontal bracket
 		translate([bracketWidth / 2, bracketLength / 2, -epsilon])
-			cylinder(d = screwDiameter, h = bracketThickness + 2 * epsilon, $fn = 32);
+			cylinder(d = screwDiameter, h = bracketThickness + 2 * epsilon);
 		
 		// Countersink for screw head (bottom side)
 		translate([bracketWidth / 2, bracketLength / 2, -epsilon])
-			cylinder(d1 = screwDiameter * 2, d2 = screwDiameter, h = bracketThickness / 2, $fn = 32);
+			cylinder(d1 = screwDiameter * 2, d2 = screwDiameter, h = bracketThickness / 2);
 		
 		// Cylindrical cutout for screw to extend down to bracket height
 		translate([bracketWidth / 2, bracketLength / 2, -bracketHeight])
-			cylinder(d = screwDiameter * 2, h = bracketHeight, $fn = 32);
+			cylinder(d = screwDiameter * 2, h = bracketHeight);
 	}
 }
 
 // Main shelf assembly
 module underDeskShelf() {
-	// Union to add positive fillets
 	union() {
 		difference() {
 			// Outer shell
@@ -224,11 +231,11 @@ module underDeskShelf() {
 	}
 }
 
-// Module to place multiple mounting brackets evenly spaced
+// Module to place multiple mounting brackets along the top of the left and right sides, evenly spaced
 module placeBrackets() {
-	for (i = [0 : screwsPerSide - 1]) {
+	for (i = [0 : bracketsPerSide - 1]) {
 		// Calculate spacing: distribute evenly from front to back
-		spacing = (internalDepth - bracketWidth - wallThickness) / (screwsPerSide - 1);
+		spacing = (internalDepth - bracketWidth - wallThickness) / (bracketsPerSide - 1);
 		yPosition = wallThickness + (i * spacing);
 		
 		translate([0, yPosition, internalHeight])
@@ -237,13 +244,13 @@ module placeBrackets() {
 	}
 }
 
-// Render the shelf - both halves mirrored
+// Render the first half of the shelf
 union() {
 	underDeskShelf();
 	placeBrackets();
 }
 
-
+// And mirror it
 translate([2 * externalWidth, 0, 0])
 	mirror([1, 0, 0])
 		union() {
@@ -251,5 +258,5 @@ translate([2 * externalWidth, 0, 0])
 			placeBrackets();
 		}
 
-// vim: set noexpandtab tabstop=4 shiftwidth=4:
+// vim: set noexpandtab tabstop=2 shiftwidth=2:
 
