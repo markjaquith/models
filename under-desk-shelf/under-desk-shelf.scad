@@ -41,14 +41,14 @@ bracketHeight = 20;       // Height of mounting bracket         ┃
 
 // Toggle debug mode for the cuts
 debugCuts = false;
+isPreview = false;
+// isPreview = $preview;
+
+// Preview at 32, render at 128
+$fn = isPreview ? 32 : 128;
 
 // Small value to prevent z-fighting rendering artifacts
 epsilon = 0.01;
-
-// Preview at 32
-$previewResolution = 32
-$printResolution = 128
-$fn = $preview ? $previewResolution : $printResolution;
 
 // Calculate external dimensions
 externalWidth = (internalWidth / 2) + wallThickness;
@@ -115,7 +115,7 @@ module positiveVerticalFillet(radius, height) {
 }
 
 module cut() {
-	if ($preview && debugCuts)
+	if (isPreview && debugCuts)
 		#children();
 	else
 		children();
