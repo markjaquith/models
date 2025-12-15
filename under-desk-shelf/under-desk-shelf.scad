@@ -185,8 +185,7 @@ module mountingBracket() {
 	difference() {
 		union() {
 		// Main horizontal bracket
-		color("pink")
-			cube([bracketWidth, bracketLength, bracketThickness]);
+		cube([bracketWidth, bracketLength, bracketThickness]);
 		
 		// Triangular support wedge
 		rotate([90, 0, 90])
@@ -290,19 +289,22 @@ module placeBrackets() {
 	}
 }
 
-// Render the first half of the shelf
-union() {
-	underDeskShelf();
-	placeBrackets();
-}
+// Center the entire model
+translate([-externalWidth, -externalDepth / 2, 0]) {
+	// Render the first half of the shelf
+	union() {
+		underDeskShelf();
+		placeBrackets();
+	}
 
-// And mirror it
-translate([2 * externalWidth, 0, 0])
-	mirror([1, 0, 0])
-		union() {
-			underDeskShelf();
-			placeBrackets();
-		}
+	// And mirror it
+	translate([2 * externalWidth, 0, 0])
+		mirror([1, 0, 0])
+			union() {
+				underDeskShelf();
+				placeBrackets();
+			}
+}
 
 // vim: set noexpandtab tabstop=2 shiftwidth=2:
 
